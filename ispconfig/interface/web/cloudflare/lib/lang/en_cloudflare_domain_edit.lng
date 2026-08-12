@@ -1,0 +1,11 @@
+<?php
+
+$wb['btn_save_txt'] = 'Save';
+$wb['btn_cancel_txt'] = 'Cancel';
+$wb['zone_txt'] = 'Domain';
+$wb['invalid_domain_txt'] = 'Invalid domain name.';
+$wb['no_config_txt'] = 'Tunnel is not configured yet. Please configure it under "Tunnel Settings" first.';
+$wb['zone_help_txt'] = 'The domain will be added to your Cloudflare account and served through the tunnel.';
+$wb['note_txt'] = 'Note';
+$wb['note_msg_txt'] = 'The DNS for this domain is handled in Cloudflare. After adding it, activate the main route and point the Cloudflare name servers at your domain registrar (NIC).';
+?>

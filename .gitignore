@@ -1,0 +1,7 @@
+# Generated during install (contains DB credentials context, keep out of git)
+cloudflare_tunnel_tables.sql
+
+# OS noise
+.DS_Store
+Thumbs.db
+*.swp

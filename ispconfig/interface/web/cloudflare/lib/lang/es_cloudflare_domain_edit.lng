@@ -1,0 +1,11 @@
+<?php
+
+$wb['btn_save_txt'] = 'Guardar';
+$wb['btn_cancel_txt'] = 'Volver';
+$wb['zone_txt'] = 'Dominio';
+$wb['invalid_domain_txt'] = 'Nombre de dominio no válido.';
+$wb['no_config_txt'] = 'El túnel aún no está configurado. Configúralo antes en "Configuración del túnel".';
+$wb['zone_help_txt'] = 'El dominio se añadirá a tu cuenta de Cloudflare y se servirá a través del túnel.';
+$wb['note_txt'] = 'Nota';
+$wb['note_msg_txt'] = 'El DNS de este dominio se gestiona en Cloudflare. Después de añadirlo, activa la ruta principal y apunta los name servers de Cloudflare en el registrador de dominios (NIC).';
+?>

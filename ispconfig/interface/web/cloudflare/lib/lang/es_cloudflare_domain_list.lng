@@ -1,0 +1,14 @@
+<?php
+
+$wb['list_head_txt'] = 'Dominios Cloudflare';
+$wb['zone'] = 'Dominio';
+$wb['zone_txt'] = 'Dominio';
+$wb['status'] = 'Estado de la zona';
+$wb['status_txt'] = 'Estado de la zona';
+$wb['main_active'] = 'Ruta principal';
+$wb['main_active_txt'] = 'Ruta principal';
+$wb['yes_txt'] = 'sí';
+$wb['no_txt'] = 'no';
+$wb['active'] = 'Activo';
+$wb['pending'] = 'Pendiente';
+?>

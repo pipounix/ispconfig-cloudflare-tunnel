@@ -1,0 +1,17 @@
+<?php
+
+$wb['btn_save_txt'] = 'Save';
+$wb['btn_cancel_txt'] = 'Cancel';
+$wb['api_token_txt'] = 'API token';
+$wb['api_token_help_txt'] = 'Cloudflare API token with Zone and Cloudflare Tunnel edit permissions.';
+$wb['account_id_txt'] = 'Account ID';
+$wb['account_id_help_txt'] = 'Detected automatically from the tunnel token, or the first account of the API token.';
+$wb['tunnel_id_txt'] = 'Tunnel ID';
+$wb['tunnel_id_help_txt'] = 'Extracted from the tunnel token automatically.';
+$wb['tunnel_token_txt'] = 'Tunnel token';
+$wb['tunnel_token_help_txt'] = 'Optional: the cloudflared installation token (eyJ...). Decodes account, tunnel and secret.';
+$wb['config_saved_txt'] = 'Configuration saved and API token verified.';
+$wb['config_saved_notest_txt'] = 'Configuration saved (token not verified).';
+$wb['service_restarted_txt'] = 'cloudflared service installed and restarted.';
+$wb['service_binary_missing_txt'] = 'cloudflared binary not found. Run the bootstrap script: bash /usr/local/ispconfig/server/scripts/cloudflare_tunnel_bootstrap.sh';
+?>

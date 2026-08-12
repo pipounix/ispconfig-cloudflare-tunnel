@@ -1,0 +1,93 @@
+            <input type="hidden" name="id" value="{tmpl_var name='id'}">
+            <tmpl_if name="msg">
+                <div id="OKMsg"><p>{tmpl_var name="msg"}</p></div>
+            </tmpl_if>
+            <tmpl_if name="error">
+                <div id='errorMsg' class='alert alert-danger clear'><div class='alert-content'><ul style="list-style-type:none">{tmpl_var name="error"}</ul></div></div>
+            </tmpl_if>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='domain_txt'}</label>
+                <div class="col-sm-9"><h3>{tmpl_var name='zone'}</h3></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='zone_status_txt'}</label>
+                <div class="col-sm-9">{tmpl_var name='status'}</div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='name_servers_txt'}</label>
+                <div class="col-sm-9">{tmpl_var name='name_servers'}</div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='tunnel_txt'}</label>
+                <div class="col-sm-9"><code>{tmpl_var name='tunnel_hostname'}</code></div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='target_txt'}</label>
+                <div class="col-sm-9"><code>{tmpl_var name='service_target'}</code></div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-9 col-sm-offset-3">{tmpl_var name='zone_ready_msg'}</div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='vhost_txt'}</label>
+                <div class="col-sm-9">{tmpl_var name='vhost_msg'}</div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-9 col-sm-offset-3">
+                    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='verify_btn_txt'}" data-submit-form="pageForm" data-form-action="cloudflare/cloudflare_domain_action.php?id={tmpl_var name='id'}&action=verify">{tmpl_var name='verify_btn_txt'}</button>
+                </div>
+            </div>
+
+            <hr />
+
+            <h3>{tmpl_var name='main_route_txt'}</h3>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='main_hostname'}</label>
+                <div class="col-sm-9">
+                    {tmpl_var name='main_active_txt'}
+                    <tmpl_if name='main_active_val' op='==' value='y'>
+                        <span class="label label-success">{tmpl_var name='route_created_txt'}</span>
+                    </tmpl_if>
+                </div>
+            </div>
+            <tmpl_if name='main_active_val' op='!=' value='y'>
+            <div class="form-group">
+                <div class="col-sm-9 col-sm-offset-3">
+                    <button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='activate_main_btn_txt'}" data-submit-form="pageForm" data-form-action="cloudflare/cloudflare_domain_action.php?id={tmpl_var name='id'}&action=activate_main">{tmpl_var name='activate_main_btn_txt'}</button>
+                </div>
+            </div>
+            </tmpl_if>
+
+            <hr />
+
+            <h3>{tmpl_var name='subdomains_txt'}</h3>
+            <tmpl_loop name='hostnames'>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='hostname_display'}</label>
+                <div class="col-sm-6">
+                    {tmpl_var name='route_state'}
+                    <tmpl_if name='vhost_exists' op='==' value='y'>
+                        <span class="label label-success">{tmpl_var name='vhost_exists_txt'}</span>
+                    </tmpl_if>
+                </div>
+                <div class="col-sm-3">
+                    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='remove_btn_txt'}" onclick="return confirm('{tmpl_var name='remove_confirm_txt'}');" data-submit-form="pageForm" data-form-action="cloudflare/cloudflare_domain_action.php?id={tmpl_var name='domain_id'}&action=remove_hostname&hostname_id={tmpl_var name='id'}">{tmpl_var name='remove_btn_txt'}</button>
+                </div>
+            </div>
+            </tmpl_loop>
+            <div class="form-group">
+                <label for="subdomain" class="col-sm-3 control-label">{tmpl_var name='add_subdomain_txt'}</label>
+                <div class="col-sm-6"><input type="text" name="subdomain" id="subdomain" value="" class="form-control" placeholder="{tmpl_var name='subdomain_placeholder_txt'}" /></div>
+                <div class="col-sm-3">
+                    <button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='add_btn_txt'}" data-submit-form="pageForm" data-form-action="cloudflare/cloudflare_domain_action.php?id={tmpl_var name='id'}&action=add_sub">{tmpl_var name='add_btn_txt'}</button>
+                </div>
+            </div>
+
+            <hr />
+
+            <div class="form-group">
+                <div class="col-sm-9 col-sm-offset-3">
+                    <button class="btn btn-default formbutton-danger" type="button" value="{tmpl_var name='delete_domain_btn_txt'}" onclick="return confirm('{tmpl_var name='delete_domain_confirm_txt'}');" data-submit-form="pageForm" data-form-action="cloudflare/cloudflare_domain_action.php?id={tmpl_var name='id'}&action=delete_domain">{tmpl_var name='delete_domain_btn_txt'}</button>
+                    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="cloudflare/cloudflare_domain_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+                </div>
+            </div>

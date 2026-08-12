@@ -1,0 +1,20 @@
+            <tmpl_if name="msg">
+                <div id="OKMsg"><p>{tmpl_var name="msg"}</p></div>
+            </tmpl_if>
+            <tmpl_if name="error">
+                <div id='errorMsg' class='alert alert-danger clear'><div class='alert-content'><ul style="list-style-type:none">{tmpl_var name="error"}</ul></div></div>
+            </tmpl_if>
+            <div class="form-group">
+                <label for="zone" class="col-sm-3 control-label">{tmpl_var name='zone_txt'}</label>
+                <div class="col-sm-6"><input type="text" name="zone" id="zone" value="{tmpl_var name='zone'}" class="form-control" placeholder="wks.ar" /></div>
+                <div class="col-sm-3 help-block">{tmpl_var name='zone_help_txt'}</div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-3 control-label">{tmpl_var name='note_txt'}</label>
+                <div class="col-sm-9"><div class="alert alert-info clear">{tmpl_var name='note_msg_txt'}</div></div>
+            </div>
+
+        <div class="clear"><div class="right">
+            <button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_save_txt'}" data-submit-form="pageForm" data-form-action="cloudflare/cloudflare_domain_edit.php">{tmpl_var name='btn_save_txt'}</button>
+            <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="cloudflare/cloudflare_domain_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+        </div></div>

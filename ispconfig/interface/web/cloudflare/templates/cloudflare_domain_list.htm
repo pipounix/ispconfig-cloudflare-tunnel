@@ -1,0 +1,60 @@
+<h2><tmpl_var name="list_head_txt"></h2>
+
+<div class="panel panel_list_cloudflare_domain">
+
+  <div class="pnl_toolsarea">
+    <fieldset><legend>{tmpl_var name="toolsarea_head_txt"}</legend>
+      <div class="buttons">
+        <button class="iconstxt icoAdd" type="button" data-load-content="cloudflare/cloudflare_domain_edit.php">
+          <span>{tmpl_var name="add_new_record_txt"}</span>
+        </button>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="pnl_listarea">
+    <fieldset><legend><tmpl_var name="list_head_txt"></legend>
+      <table class="list">
+        <thead>
+          <tr>
+            <th class="tbl_col_zone" scope="col"><tmpl_var name="zone_txt"></th>
+            <th class="tbl_col_status" scope="col"><tmpl_var name="status_txt"></th>
+            <th class="tbl_col_main_active" scope="col"><tmpl_var name="main_active_txt"></th>
+            <th class="tbl_col_buttons" scope="col">&nbsp;</th>
+          </tr>
+          <tr>
+            <td class="tbl_col_zone"><input type="text" name="search_zone" value="{tmpl_var name='search_zone'}" /></td>
+            <td class="tbl_col_status"><select name="search_status" onChange="ISPConfig.submitForm('pageForm','cloudflare/cloudflare_domain_list.php');">{tmpl_var name='search_status'}</select></td>
+            <td class="tbl_col_main_active"><select name="search_main_active" onChange="ISPConfig.submitForm('pageForm','cloudflare/cloudflare_domain_list.php');">{tmpl_var name='search_main_active'}</select></td>
+            <td class="tbl_col_buttons"><div class="buttons"><button type="button" class="icons16 icoFilter" name="Filter" id="Filter" value="{tmpl_var name="filter_txt"}" onclick="ISPConfig.submitForm('pageForm','cloudflare/cloudflare_domain_list.php');"><span>{tmpl_var name="filter_txt"}</span></button></div></td>
+          </tr>
+        </thead>
+        <tbody>
+          <tmpl_loop name="records">
+          <tr class="tbl_row_<tmpl_if name='__EVEN__'}even<tmpl_else>uneven</tmpl_if>">
+            <td class="tbl_col_zone"><a href="#" data-load-content="cloudflare/cloudflare_domain_edit.php?id={tmpl_var name='id'}">{tmpl_var name="zone"}</a></td>
+            <td class="tbl_col_status"><a href="#" data-load-content="cloudflare/cloudflare_domain_edit.php?id={tmpl_var name='id'}">{tmpl_var name="status"}</a></td>
+            <td class="tbl_col_main_active"><a href="#" data-load-content="cloudflare/cloudflare_domain_edit.php?id={tmpl_var name='id'}">{tmpl_var name="main_active"}</a></td>
+            <td class="tbl_col_buttons">
+              <div class="buttons icons16">
+                <a class="btn btn-default formbutton-danger formbutton-narrow" href="javascript: ISPConfig.confirm_action('cloudflare/cloudflare_domain_del.php?id={tmpl_var name='id'}&_csrf_id={tmpl_var name='csrf_id'}&_csrf_key={tmpl_var name='csrf_key'}&phpsessid={tmpl_var name='phpsessid'}','{tmpl_var name='delete_confirmation'}');"><span class="icon icon-delete"></span></a>
+              </div>
+            </td>
+          </tr>
+          </tmpl_loop>
+          <tmpl_unless name="records">
+              <tr class="tbl_row_noresults tbl_row_<tmpl_if name='__EVEN__'}even<tmpl_else>uneven</tmpl_if>">
+                  <td colspan="4">{tmpl_var name='globalsearch_noresults_text_txt'}</td>
+              </tr>
+          </tmpl_unless>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="tbl_footer tbl_paging" colspan="4"><tmpl_var name="paging"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </fieldset>
+  </div>
+
+</div>

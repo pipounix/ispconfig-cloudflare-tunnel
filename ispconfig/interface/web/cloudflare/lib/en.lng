@@ -1,0 +1,9 @@
+<?php
+
+$wb['top_menu_cloudflare'] = 'Cloudflare';
+$wb['Cloudflare Tunnel'] = 'Cloudflare Tunnel';
+$wb['Cloudflare Domains'] = 'Cloudflare Domains';
+$wb['Add Cloudflare Domain'] = 'Add Domain';
+$wb['Tunnel Settings'] = 'Tunnel Settings';
+$wb['Settings'] = 'Settings';
+?>

@@ -1,0 +1,44 @@
+<?php
+
+$wb['btn_cancel_txt'] = 'Cancel';
+$wb['domain_txt'] = 'Domain';
+$wb['zone_status_txt'] = 'Zone status';
+$wb['status_active_txt'] = 'Active';
+$wb['status_pending_txt'] = 'Pending (point NS to Cloudflare)';
+$wb['name_servers_txt'] = 'Name servers (load in NIC)';
+$wb['tunnel_txt'] = 'Tunnel hostname';
+$wb['tunnel_not_configured_txt'] = 'Tunnel is not configured.';
+$wb['target_txt'] = 'Tunnel target';
+$wb['zone_ready_txt'] = 'Zone is active. All traffic enters through the Cloudflare tunnel.';
+$wb['zone_pending_txt'] = 'Zone is pending. Load the name servers below at your domain registrar (NIC).';
+$wb['vhost_txt'] = 'Website in ISPConfig';
+$wb['vhost_exists_txt'] = 'Site exists';
+$wb['vhost_missing_txt'] = 'No site found for this hostname';
+$wb['verify_btn_txt'] = 'Verify now';
+$wb['main_route_txt'] = 'Main route (domain apex)';
+$wb['main_txt'] = 'main';
+$wb['main_active_yes_txt'] = 'Route is active.';
+$wb['main_active_no_txt'] = 'Route is not active yet.';
+$wb['activate_main_btn_txt'] = 'Activate main route';
+$wb['route_created_txt'] = 'In tunnel';
+$wb['route_pending_txt'] = 'Pending';
+$wb['subdomains_txt'] = 'Subdomains';
+$wb['add_subdomain_txt'] = 'Add subdomain';
+$wb['subdomain_placeholder_txt'] = 'subdomain';
+$wb['add_btn_txt'] = 'Add';
+$wb['remove_btn_txt'] = 'Remove';
+$wb['remove_confirm_txt'] = 'Remove this subdomain from the tunnel?';
+$wb['delete_domain_btn_txt'] = 'Delete domain';
+$wb['delete_domain_confirm_txt'] = 'Delete this domain and remove all its routes from the tunnel?';
+
+$wb['domain_not_found_txt'] = 'Domain not found.';
+$wb['verify_ok_txt'] = 'Verification done. All hostnames are registered in the tunnel and DNS.';
+$wb['main_activated_txt'] = 'Main route activated. The domain is now served through the tunnel.';
+$wb['subdomain_empty_txt'] = 'Please enter a subdomain name.';
+$wb['invalid_subdomain_txt'] = 'Invalid subdomain name.';
+$wb['subdomain_dup_txt'] = 'This hostname is already managed.';
+$wb['subdomain_added_txt'] = 'Subdomain added to the tunnel.';
+$wb['cannot_remove_main_txt'] = 'The main route cannot be removed. Use "Delete domain" instead.';
+$wb['hostname_removed_txt'] = 'Hostname removed from the tunnel.';
+$wb['domain_deleted_txt'] = 'Domain deleted.';
+?>

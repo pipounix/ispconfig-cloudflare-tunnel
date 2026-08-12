@@ -1,0 +1,44 @@
+<?php
+
+$wb['btn_cancel_txt'] = 'Volver';
+$wb['domain_txt'] = 'Dominio';
+$wb['zone_status_txt'] = 'Estado de la zona';
+$wb['status_active_txt'] = 'Activa';
+$wb['status_pending_txt'] = 'Pendiente (apunta los NS a Cloudflare)';
+$wb['name_servers_txt'] = 'Name servers (cargar en el NIC)';
+$wb['tunnel_txt'] = 'Hostname del túnel';
+$wb['tunnel_not_configured_txt'] = 'El túnel no está configurado.';
+$wb['target_txt'] = 'Destino del túnel';
+$wb['zone_ready_txt'] = 'La zona está activa. Todo el tráfico entra a través del túnel de Cloudflare.';
+$wb['zone_pending_txt'] = 'La zona está pendiente. Carga los name servers de abajo en tu registrador de dominios (NIC).';
+$wb['vhost_txt'] = 'Sitio web en ISPConfig';
+$wb['vhost_exists_txt'] = 'El sitio existe';
+$wb['vhost_missing_txt'] = 'No se encontró ningún sitio para este hostname';
+$wb['verify_btn_txt'] = 'Verificar ahora';
+$wb['main_route_txt'] = 'Ruta principal (apex del dominio)';
+$wb['main_txt'] = 'principal';
+$wb['main_active_yes_txt'] = 'La ruta está activa.';
+$wb['main_active_no_txt'] = 'La ruta aún no está activa.';
+$wb['activate_main_btn_txt'] = 'Activar ruta principal';
+$wb['route_created_txt'] = 'En el túnel';
+$wb['route_pending_txt'] = 'Pendiente';
+$wb['subdomains_txt'] = 'Subdominios';
+$wb['add_subdomain_txt'] = 'Añadir subdominio';
+$wb['subdomain_placeholder_txt'] = 'subdominio';
+$wb['add_btn_txt'] = 'Añadir';
+$wb['remove_btn_txt'] = 'Eliminar';
+$wb['remove_confirm_txt'] = '¿Eliminar este subdominio del túnel?';
+$wb['delete_domain_btn_txt'] = 'Eliminar dominio';
+$wb['delete_domain_confirm_txt'] = '¿Eliminar este dominio y quitar todas sus rutas del túnel?';
+
+$wb['domain_not_found_txt'] = 'Dominio no encontrado.';
+$wb['verify_ok_txt'] = 'Verificación completada. Todos los hostnames están registrados en el túnel y el DNS.';
+$wb['main_activated_txt'] = 'Ruta principal activada. El dominio ahora se sirve a través del túnel.';
+$wb['subdomain_empty_txt'] = 'Introduce un nombre de subdominio.';
+$wb['invalid_subdomain_txt'] = 'Nombre de subdominio no válido.';
+$wb['subdomain_dup_txt'] = 'Este hostname ya está gestionado.';
+$wb['subdomain_added_txt'] = 'Subdominio añadido al túnel.';
+$wb['cannot_remove_main_txt'] = 'La ruta principal no se puede eliminar. Usa "Eliminar dominio" en su lugar.';
+$wb['hostname_removed_txt'] = 'Hostname eliminado del túnel.';
+$wb['domain_deleted_txt'] = 'Dominio eliminado.';
+?>

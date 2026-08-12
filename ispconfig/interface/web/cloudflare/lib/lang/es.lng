@@ -1,0 +1,8 @@
+<?php
+
+$wb['Cloudflare Tunnel'] = 'Túnel Cloudflare';
+$wb['Cloudflare Domains'] = 'Dominios Cloudflare';
+$wb['Add Cloudflare Domain'] = 'Añadir dominio';
+$wb['Tunnel Settings'] = 'Configuración del túnel';
+$wb['Settings'] = 'Ajustes';
+?>
