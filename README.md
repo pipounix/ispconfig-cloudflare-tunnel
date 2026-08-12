@@ -1,5 +1,7 @@
 # ISPConfig Cloudflare Tunnel
 
+[![Donate](https://www.paypalobjects.com/webstatic/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.me/pipounix)
+
 Expose your ISPConfig-hosted websites to the internet through [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) — **no open ports, no static IP, no public IPv4 required** — managed directly from the ISPConfig control panel.
 
 This module adds a new **Cloudflare Tunnel** tab to the ISPConfig panel where you can:
@@ -130,6 +132,12 @@ ispconfig-cloudflare-tunnel/
 - The `service_target` is hard-coded to `http://localhost:80`. For other backends (HTTPS, unix socket, other ports) adjust `ispconfig/interface/web/cloudflare/cloudflare_config.php` and the API class before installing.
 - Tested against the Cloudflare v4 API; Cloudflare may change API endpoints or fields.
 - This is a community module and is **not affiliated with or endorsed by ISPConfig or Cloudflare**.
+
+## Support
+
+If this module saves you time or makes your life easier, a small donation is always appreciated:
+
+[![Donate with PayPal](https://www.paypalobjects.com/webstatic/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.me/pipounix)
 
 ## License
 
