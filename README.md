@@ -1,6 +1,6 @@
-# ISPConfig Cloudflare Tunnel
+﻿# ISPConfig Cloudflare Tunnel
 
-[![Donate](https://www.paypalobjects.com/webstatic/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.me/pipounix)
+[![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.me/pipounix)
 
 Expose your ISPConfig-hosted websites to the internet through [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) — **no open ports, no static IP, no public IPv4 required** — managed directly from the ISPConfig control panel.
 
@@ -51,7 +51,7 @@ A server-side plugin keeps everything in sync with ISPConfig: when a website is 
 Clone the repository on your ISPConfig server and run the installer as root:
 
 ```bash
-git clone https://github.com/<your-user>/ispconfig-cloudflare-tunnel.git
+git clone https://github.com/pipounix/ispconfig-cloudflare-tunnel.git
 cd ispconfig-cloudflare-tunnel
 sudo bash install.sh
 ```
@@ -137,7 +137,7 @@ ispconfig-cloudflare-tunnel/
 
 If this module saves you time or makes your life easier, a small donation is always appreciated:
 
-[![Donate with PayPal](https://www.paypalobjects.com/webstatic/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.me/pipounix)
+[![Donate with PayPal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.me/pipounix)
 
 ## License
 
