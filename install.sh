@@ -95,6 +95,18 @@ log "Installing API client class (interface/lib/classes)..."
 cp -a "$SRC/interface/lib/classes/cloudflare_tunnel_api.inc.php" "$ISPC/interface/lib/classes/"
 chown "$WEB_OWNER:$WEB_GROUP" "$ISPC/interface/lib/classes/cloudflare_tunnel_api.inc.php"
 
+# Register the top_menu_cloudflare translation in the global language
+# wordbook (interface/lib/lang/*.lng). This is required for the module
+# title to resolve on the dashboard "Modules" dashlet and anywhere the
+# global wordbook is used without the module's own lng file.
+log "Adding top_menu_cloudflare to the global language files..."
+for lng in "$ISPC"/interface/lib/lang/*.lng; do
+	if ! grep -q "top_menu_cloudflare" "$lng"; then
+		perl -0pi -e "s/\?>\s*\z/\\\$wb['top_menu_cloudflare'] = 'Cloudflare';\n?>\n/" "$lng"
+	fi
+done
+chown "$WEB_OWNER:$WEB_GROUP" "$ISPC"/interface/lib/lang/*.lng
+
 #---------------------------------------------------------------
 # 2. Install the server plugin
 #---------------------------------------------------------------
@@ -112,6 +124,119 @@ if [ ! -e "$ISPC/server/plugins-enabled/cloudflare_tunnel_plugin.inc.php" ]; the
 else
 	log "Plugin already enabled."
 fi
+
+#---------------------------------------------------------------
+# 2b. Add the "Cloudflare" service checkbox to System -> Server -> Services
+#---------------------------------------------------------------
+SERVER_FORM="$ISPC/interface/web/admin/form/server.tform.php"
+if [ -f "$SERVER_FORM" ]; then
+	if grep -q "cloudflare_server" "$SERVER_FORM"; then
+		log "Server services form already contains cloudflare_server."
+	else
+		perl -0pi -e 's/(\t\t'\''xmpp_server'\'' => array \(\n\t\t\t'\''datatype'\'' => '\''INTEGER'\'',\n\t\t\t'\''formtype'\'' => '\''CHECKBOX'\'',\n\t\t\t'\''default'\'' => '\''0'\'',\n\t\t\t'\''value'\''  => array\(0 => 0, 1 => 1\)\n\t\t\),\n)/$1\t\t'\''cloudflare_server'\'' => array (\n\t\t\t'\''datatype'\'' => '\''INTEGER'\'',\n\t\t\t'\''formtype'\'' => '\''CHECKBOX'\'',\n\t\t\t'\''default'\'' => '\''0'\'',\n\t\t\t'\''value'\''  => array(0 => 0, 1 => 1)\n\t\t),\n/' "$SERVER_FORM"
+		log "Added cloudflare_server field to the server services form."
+	fi
+else
+	warn "server.tform.php not found, skipping the services checkbox."
+fi
+
+#---------------------------------------------------------------
+# 2c. Add the checkbox to the generated services template
+#---------------------------------------------------------------
+SERVER_TPL="$ISPC/interface/web/admin/templates/server_edit_services.htm"
+if [ -f "$SERVER_TPL" ]; then
+	if grep -q "cloudflare_server" "$SERVER_TPL"; then
+		log "Server services template already contains cloudflare_server."
+	else
+		perl -0pi -e 's/(            <div class="form-group">\n                <label class="col-sm-3 control-label">\{tmpl_var name='"'"'xmpp_server_txt'"'"'\}<\/label>\n                <div class="col-sm-9">\n                    \{tmpl_var name='"'"'xmpp_server'"'"'\}\n                <\/div>\n            <\/div>)/$1\n            <div class="form-group">\n                <label class="col-sm-3 control-label">{tmpl_var name='"'"'cloudflare_server_txt'"'"'}<\/label>\n                <div class="col-sm-9">\n                    {tmpl_var name='"'"'cloudflare_server'"'"'}\n                <\/div>\n            <\/div>/' "$SERVER_TPL"
+		log "Added cloudflare_server to the server services template."
+	fi
+else
+	warn "server_edit_services.htm not found, skipping the services template."
+fi
+
+#---------------------------------------------------------------
+# 2d. Add the cloudflare_server_txt label to the admin language files
+#---------------------------------------------------------------
+ADMIN_LANG_DIR="$ISPC/interface/web/admin/lib/lang"
+if [ -d "$ADMIN_LANG_DIR" ]; then
+	for lng in "$ADMIN_LANG_DIR"/*_server.lng "$ADMIN_LANG_DIR"/*_server_list.lng; do
+		[ -f "$lng" ] || continue
+		if ! grep -q "cloudflare_server_txt" "$lng"; then
+			if tail -1 "$lng" | grep -q '?>'; then
+				perl -0pi -e "s/\?>\s*\z/\\\$wb['cloudflare_server_txt'] = 'Cloudflare';\n?>\n/" "$lng"
+			else
+				printf "\$wb['cloudflare_server_txt'] = 'Cloudflare';\n" >> "$lng"
+			fi
+		fi
+	done
+	chown "$WEB_OWNER:$WEB_GROUP" "$ADMIN_LANG_DIR"/*_server.lng "$ADMIN_LANG_DIR"/*_server_list.lng
+	log "Added cloudflare_server_txt label to the admin language files."
+else
+	warn "admin/lib/lang not found, skipping the form label translations."
+fi
+
+#---------------------------------------------------------------
+# 2e. Add the "Cloudflare" column to the server list view
+#---------------------------------------------------------------
+SERVER_LIST_DEF="$ISPC/interface/web/admin/list/server.list.php"
+if [ -f "$SERVER_LIST_DEF" ]; then
+	if grep -q "cloudflare_server" "$SERVER_LIST_DEF"; then
+		log "Server list definition already contains cloudflare_server."
+	else
+		PATCH=$(mktemp)
+		cat > "$PATCH" <<'PERL'
+s/(\n\$liste\['item'\]\[\] = array\( 'field'  => 'xmpp_server',\n\t'datatype' => 'VARCHAR',\n\t'formtype' => 'SELECT',\n\t'op'  => 'like',\n\t'prefix' => '%',\n\t'suffix' => '%',\n\t'width'  => '',\n\t'value'  => array\(1 => \$app->lng('yes_txt'), 0 => \$app->lng('no_txt')\)\);\n)/$1\n\$liste['item'][] = array( 'field'  => 'cloudflare_server',\n\t'datatype' => 'VARCHAR',\n\t'formtype' => 'SELECT',\n\t'op'  => 'like',\n\t'prefix' => '%',\n\t'suffix' => '%',\n\t'width'  => '',\n\t'value'  => array(1 => \$app->lng('yes_txt'), 0 => \$app->lng('no_txt')));/
+PERL
+		perl -0pi "$PATCH" "$SERVER_LIST_DEF"
+		rm -f "$PATCH"
+		log "Added cloudflare_server to the server list definition."
+	fi
+else
+	warn "server.list.php not found, skipping the server list column."
+fi
+
+#---------------------------------------------------------------
+# 2f. Add the cloudflare column to the server list template
+#---------------------------------------------------------------
+SERVER_LIST_TPL="$ISPC/interface/web/admin/templates/server_list.htm"
+if [ -f "$SERVER_LIST_TPL" ]; then
+	if grep -q "cloudflare_server" "$SERVER_LIST_TPL"; then
+		log "Server list template already contains cloudflare_server."
+	else
+		perl -0pi -e 's/(<th data-column="vserver_server">\{tmpl_var name='"'"'xmpp_server_txt'"'"'\}<\/th>)/$1\n                        <th data-column="cloudflare_server"><tmpl_var name='"'"'cloudflare_server_txt'"'"'><\/th>/' "$SERVER_LIST_TPL"
+		perl -0pi -e 's/(<td><select class="form-control" name="search_active">\{tmpl_var name='"'"'search_xmpp_server'"'"'\}<\/select><\/td>)/$1\n                        <td><select class="form-control" name="search_active">{tmpl_var name='"'"'search_cloudflare_server'"'"'}<\/select><\/td>/' "$SERVER_LIST_TPL"
+		perl -0pi -e 's/(<td>\{tmpl_var name="xmpp_server"\}<\/td>)/$1\n                            <td>{tmpl_var name="cloudflare_server"}<\/td>/' "$SERVER_LIST_TPL"
+		perl -0pi -e 's/colspan="9"/colspan="10"/g' "$SERVER_LIST_TPL"
+		log "Added cloudflare_server column to the server list template."
+	fi
+else
+	warn "server_list.htm not found, skipping the server list template."
+fi
+
+#---------------------------------------------------------------
+# 2g. Hide/show the module in the panel depending on the service flag
+#     (same behaviour as dns/mail/sites/vm in System -> Server -> Services)
+#---------------------------------------------------------------
+patch_service_guard() {
+	local file="$1" marker="$2" patchfile
+	[ -f "$file" ] || { warn "$file not found, skipping the nav guard."; return; }
+	if grep -q "cloudflare_server" "$file"; then
+		log "$(basename "$file") already contains the cloudflare service guard."
+		return
+	fi
+	patchfile=$(mktemp)
+	cat > "$patchfile" <<PERL
+$marker
+PERL
+	perl -0pi "$patchfile" "$file"
+	rm -f "$patchfile"
+	log "Added cloudflare service guard to $(basename "$file")."
+}
+
+patch_service_guard "$ISPC/interface/web/nav.php" 's/(\t\t\t\t\tif\(\$mt == '\''vm'\''\)\{\n\t\t\t\t\t\t\$vm_servers = \$app->db->queryOneRecord\("SELECT COUNT\(\*\) AS cnt FROM server WHERE vserver_server = 1 AND active = 1"\);\n\t\t\t\t\t\tif\(\$vm_servers\['\''cnt'\''\] == 0\) continue;\n\t\t\t\t\t\})/$1\n\t\t\t\t\tif(\$mt == '\''cloudflare'\''){\n\t\t\t\t\t\t\$cloudflare_servers = \$app->db->queryOneRecord("SELECT COUNT(*) as cnt FROM server WHERE cloudflare_server = 1 AND active = 1");\n\t\t\t\t\t\tif(\$cloudflare_servers['\''cnt'\''] == 0) continue;\n\t\t\t\t\t}/'
+
+patch_service_guard "$ISPC/interface/web/dashboard/dashlets/modules.php" 's/(\t\t\t\t\t\tif\(\$mt == '\''vm'\''\)\{\n\t\t\t\t\t\t\t\$vserver_servers = \$app->db->queryOneRecord\("SELECT COUNT\(\*\) as cnt FROM server WHERE vserver_server = 1 AND active = 1"\);\n\t\t\t\t\t\t\tif\(\$vserver_servers['\''cnt'\''] == 0\) continue;\n\t\t\t\t\t\t\})/$1\n\t\t\t\t\t\tif(\$mt == '\''cloudflare'\''){\n\t\t\t\t\t\t\t\$cloudflare_servers = \$app->db->queryOneRecord("SELECT COUNT(*) as cnt FROM server WHERE cloudflare_server = 1 AND active = 1");\n\t\t\t\t\t\t\tif(\$cloudflare_servers['\''cnt'\''] == 0) continue;\n\t\t\t\t\t\t}/'
 
 #---------------------------------------------------------------
 # 3. Install the bootstrap script
@@ -176,6 +301,14 @@ CREATE TABLE IF NOT EXISTS `cloudflare_domain_hostname` (
   `added_date` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Register the module for all admin users (required for it to show in the panel)
+UPDATE `sys_user` SET `modules` = CONCAT(`modules`, ',cloudflare')
+WHERE `typ` = 'admin' AND FIND_IN_SET('cloudflare', `modules`) = 0;
+
+-- Register the cloudflare service flag on the server table so it shows up
+-- in System -> Server -> Services (idempotent on MariaDB >= 10.0.2)
+ALTER TABLE `server` ADD COLUMN IF NOT EXISTS `cloudflare_server` tinyint(1) NOT NULL DEFAULT 0 AFTER `xmpp_server`;
 SQL
 
 # Candidates for a MySQL user with CREATE privileges, tried in order.
@@ -220,6 +353,17 @@ if [ "$DB_OK" -ne 1 ]; then
 	echo "    Apply them manually with an admin MySQL user:"
 	echo "        mysql -u root -p $DB_NAME < $SQL_FILE"
 	echo "    then re-run this installer."
+fi
+
+#---------------------------------------------------------------
+# 4b. Register the module for admin users
+#---------------------------------------------------------------
+log "Registering the cloudflare module for admin users..."
+if [ "$DB_OK" -eq 1 ]; then
+	log "Module registration applied with the database changes above."
+else
+	echo "    If you applied the SQL manually, make sure every admin user has"
+	echo "    'cloudflare' in their 'modules' field in the sys_user table."
 fi
 
 #---------------------------------------------------------------

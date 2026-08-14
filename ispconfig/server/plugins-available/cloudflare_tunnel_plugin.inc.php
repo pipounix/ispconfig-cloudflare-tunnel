@@ -25,6 +25,24 @@ class cloudflare_tunnel_plugin {
 		$app->plugins->registerEvent('web_domain_update', $this->plugin_name, 'web_domain_update');
 		$app->plugins->registerEvent('web_domain_delete', $this->plugin_name, 'web_domain_delete');
 		$app->plugins->registerEvent('cloudflare_tunnel_config_update', $this->plugin_name, 'config_update');
+		$app->plugins->registerEvent('server_insert', $this->plugin_name, 'server_service');
+		$app->plugins->registerEvent('server_update', $this->plugin_name, 'server_service');
+	}
+
+	//* Called when the Cloudflare service flag is toggled in
+	//  System -> Server -> Services: start/stop the cloudflared daemon
+	function server_service($event_name, $data) {
+		global $app;
+
+		$enabled = isset($data['new']['cloudflare_server']) && $data['new']['cloudflare_server'] == 1;
+		if($enabled) {
+			$app->log('cloudflare_tunnel: cloudflare service enabled on server, (re)starting cloudflared', LOGLEVEL_DEBUG);
+			$this->update_cloudflared_service();
+		} else {
+			$app->log('cloudflare_tunnel: cloudflare service disabled on server, stopping cloudflared', LOGLEVEL_DEBUG);
+			exec('systemctl stop cloudflared > /dev/null 2>&1');
+			exec('systemctl disable cloudflared > /dev/null 2>&1');
+		}
 	}
 
 	//* Load the tunnel configuration
